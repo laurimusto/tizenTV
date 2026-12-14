@@ -131,3 +131,173 @@ html, body {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.app-button {
+    position: relative;   /* anchors the number badge */
+}
+
+.app-number {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    font-size: 20px;
+    line-height: 34px;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.app-button.focused .app-number {
+    opacity: 1;
+    border-color: #fff;
+}
+
+/* ---------- Widgets ---------- */
+
+.hidden {
+    display: none;
+}
+
+.glass {
+    position: absolute;
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(20, 24, 32, 0.55) 0%, rgba(20, 24, 32, 0.35) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.panel-title {
+    font-size: 22px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* Holidays: a line or two under the date. */
+.holidays {
+    margin-top: 14px;
+    font-size: 26px;
+}
+
+.holiday-line {
+    opacity: 0.85;
+}
+
+.holiday-line.today {
+    color: #ffd54f;
+    opacity: 1;
+}
+
+/* Weather: top-right corner. */
+.weather {
+    top: 56px;
+    right: 80px;
+    width: 460px;
+}
+
+.weather-now {
+    display: flex;
+    align-items: center;
+}
+
+.weather-icon-large {
+    width: 96px;
+    height: 96px;
+    margin-right: 20px;
+}
+
+.weather-temp {
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.weather-label {
+    margin-top: 6px;
+    font-size: 24px;
+    opacity: 0.85;
+}
+
+.weather-hours {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.weather-hour {
+    text-align: center;
+    font-size: 20px;
+}
+
+.weather-hour-time {
+    opacity: 0.75;
+}
+
+.weather-icon-small {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 6px auto;
+}
+
+/* Agenda: left side, between the clock and the drawer. */
+.agenda {
+    left: 80px;
+    top: 330px;
+    width: 720px;
+    max-height: 380px;
+    overflow: hidden;
+}
+
+.agenda-day {
+    margin-top: 14px;
+    font-size: 24px;
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+.agenda-row {
+    display: flex;
+    padding: 4px 0;
+    font-size: 26px;
+}
+
+.agenda-time {
+    flex: 0 0 120px;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-title {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.agenda-row.soon .agenda-time {
+    color: #ffd54f;
+    opacity: 1;
+}
+
+.agenda-row.now {
+    color: #7cffb2;
+    font-weight: bold;
+}
+
+.agenda-row.now .agenda-time {
+    opacity: 1;
+}
+
+.agenda-empty {
+    margin-top: 12px;
+    font-size: 24px;
+    opacity: 0.75;
+}

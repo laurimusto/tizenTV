@@ -1,6 +1,6 @@
 'use strict';
 
-/** A row of app buttons. Left/right moves the focus, OK opens the focused app. */
+/** A row of app buttons. Left/right moves the focus, OK opens the focused app, 1-9 open an app directly. */
 class AppDrawer {
     constructor(viewport, track, catalog) {
         this.viewport = viewport;
@@ -13,7 +13,7 @@ class AppDrawer {
 
     show(apps) {
         this.apps = apps;
-        this.buttons = apps.map((app) => AppDrawer.createButton(app));
+        this.buttons = apps.map((app, index) => AppDrawer.createButton(app, index));
 
         // One DOM insert for all buttons instead of one reflow per button.
         const fragment = document.createDocumentFragment();
@@ -37,8 +37,21 @@ class AppDrawer {
                 }
                 return true;
             default:
-                return false;
+                return this.openByNumber(keyCode);
         }
+    }
+
+    /** Number key n opens the app with badge n. */
+    openByNumber(keyCode) {
+        const index = keyCode - AppDrawer.KEY_1;
+        if (index < 0 || index >= AppDrawer.MAX_SHORTCUTS) {
+            return false;
+        }
+        if (index < this.apps.length) {
+            this.setFocus(index);
+            this.catalog.launch(this.apps[index]);
+        }
+        return true;
     }
 
     setFocus(index) {
@@ -61,9 +74,16 @@ class AppDrawer {
         this.track.style.transform = 'translateX(' + (-offset) + 'px)';
     }
 
-    static createButton(app) {
+    static createButton(app, index) {
         const button = document.createElement('div');
         button.className = 'app-button';
+
+        if (index < AppDrawer.MAX_SHORTCUTS) {
+            const number = document.createElement('div');
+            number.className = 'app-number';
+            number.textContent = String(index + 1);
+            button.appendChild(number);
+        }
 
         const icon = document.createElement('img');
         icon.className = 'app-icon';
@@ -90,3 +110,5 @@ class AppDrawer {
 AppDrawer.KEY_LEFT = 37;
 AppDrawer.KEY_RIGHT = 39;
 AppDrawer.KEY_ENTER = 13;
+AppDrawer.KEY_1 = 49;   // keys 1-9 arrive as 49-57 once RemoteKeys has registered them
+AppDrawer.MAX_SHORTCUTS = 9;
