@@ -2,6 +2,9 @@
 build/
 *.wgt
 
+# Personal photos: originals stay local, build.ps1 bundles resized copies
+photos/
+
 # Never commit certificates or their passwords
 *.p12
 *.pri
