@@ -1,0 +1,17 @@
+html, body {
+    margin: 0;
+    width: 1920px;
+    height: 1080px;
+    background: #111;
+    color: #eee;
+    font-family: sans-serif;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 96px;
+}

@@ -1,0 +1,9 @@
+# Build output (signed packages)
+build/
+*.wgt
+
+# Never commit certificates or their passwords
+*.p12
+*.pri
+*.pwd
+device-profile.xml
