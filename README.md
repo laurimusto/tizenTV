@@ -8,6 +8,16 @@ a clock, a travel-photo slideshow and a row of app buttons.
 Put travel photos (JPG or PNG) in `photos/`. The build center-crops each one to
 1920x1080 so the TV never decodes more than it shows. `photos/` is not committed.
 
+## Widgets
+
+- **Weather** (top right): Open-Meteo, no account needed. Location is `App.WEATHER_LOCATION` in `src/js/app.js`.
+- **Holidays** (under the date): Google's public Estonian holiday calendar.
+- **Agenda** (left): your own calendar for the next 14 days. Put its private iCal address
+  (Google Calendar → Settings → your calendar → "Secret address in iCal format") on one
+  line in `calendar.url` in the project root. The file is git-ignored; the build copies the
+  address into the package only. Without it the agenda stays hidden.
+- **Number keys**: 1–9 on the remote open the app with that number in the drawer.
+
 ## Build and deploy (Git Bash)
 
 ```bash

@@ -10,3 +10,12 @@ photos/
 *.pri
 *.pwd
 device-profile.xml
+
+# Private calendar address (build.ps1 puts it into the package only) and other secrets
+calendar.url
+*.url
+.env
+*.secret
+
+# Editor state for this machine
+.vscode/
