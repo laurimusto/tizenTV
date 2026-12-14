@@ -8,7 +8,7 @@ class App {
         this.clock = new Clock(doc.getElementById('clock-time'), doc.getElementById('clock-date'));
         this.slideshow = new PhotoSlideshow(
             [doc.getElementById('photo-a'), doc.getElementById('photo-b')], PHOTO_LIST, App.PHOTO_INTERVAL_MS);
-        this.catalog = new AppCatalog(tizenApi, new AppFilter(App.EXTRA_APP_IDS, App.EXCLUDED_APP_IDS));
+        this.catalog = new AppCatalog(tizenApi, new FavouriteApps(App.FAVOURITE_APP_IDS));
         this.drawer = new AppDrawer(doc.getElementById('drawer'), doc.getElementById('drawer-track'), this.catalog);
     }
 
@@ -31,10 +31,14 @@ class App {
 App.PHOTO_INTERVAL_MS = 30000;
 App.KEY_RETURN = 10009;
 
-// Built-in apps to show anyway, e.g. 'org.tizen.browser' (Internet), 'com.samsung.tv.gallery'.
-App.EXTRA_APP_IDS = [];
-// Store-style apps that are really system apps.
-App.EXCLUDED_APP_IDS = ['OjBS9h5ZF9.emanual'];
+// Drawer contents, left to right. Find more IDs with: sdb shell 0 vd_applist (app_tizen_id).
+App.FAVOURITE_APP_IDS = [
+    '9Ur5IzDKqV.TizenYouTube',  // YouTube
+    'RN1MCdNq8t.Netflix',       // Netflix
+    'IdbUNdngsW.Go3Eesti',      // Go3 Eesti
+    'gXKSlduuGG.elisa',         // Elisa Elamus
+    'kOTCOrJYmv.Jupiter'        // Jupiter
+];
 
 window.addEventListener('load', () => {
     new App(document, window.tizen || null).start();
