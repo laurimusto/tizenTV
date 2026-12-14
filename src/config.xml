@@ -7,6 +7,7 @@
     <tizen:privilege name="http://tizen.org/privilege/internet"/>
     <access origin="*" subdomains="true"/>
     <content src="index.html"/>
+    <icon src="icon.png"/>
     <name>TV Home</name>
     <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
 </widget>
